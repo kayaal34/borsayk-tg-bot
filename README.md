@@ -39,6 +39,12 @@ The buttons at the bottom of the chat:
 
 Prices come from Yahoo Finance. Gram gold and silver are calculated from the ounce price and USD/TRY, so they differ a little from a bank's buy and sell rates.
 
+## Hosting
+
+`keep_alive.py` starts a small Flask server in a daemon thread so hosts that need an open web port (Render, for example) see the bot as alive. It listens on `$PORT`, or 8080 if that is not set, and answers `/` with a short status text.
+
+Settings are saved in `user_settings.json` in the directory the bot is started from. On hosts with an ephemeral disk this file is lost on restart, and the default times are used again.
+
 ## Tests
 
 ```bash
